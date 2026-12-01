@@ -1,7 +1,8 @@
-import { calcularMerma, leerRegistros, totalPorEstacion, UMBRAL_PCT } from "@/lib/merma";
+import { calcularMerma, leerNombres, leerRegistros, totalPorEstacion, UMBRAL_PCT } from "@/lib/merma";
 
 export default function Page() {
   const registros = leerRegistros();
+  const nombres = leerNombres();
   const fechas = [...new Set(registros.map((r) => r.fecha))];
 
   return (
@@ -26,7 +27,7 @@ export default function Page() {
                   const m = calcularMerma(r);
                   return (
                     <tr key={i} className={m.pct > UMBRAL_PCT ? "alerta" : ""}>
-                      <td>{r.estacion}</td>
+                      <td>{nombres[r.estacion] ?? r.estacion}</td>
                       <td>{m.litros}</td>
                       <td>{m.pct.toFixed(2)}</td>
                     </tr>
@@ -48,7 +49,7 @@ export default function Page() {
           <tbody>
             {totalPorEstacion(registros).map((t) => (
               <tr key={t.estacion}>
-                <td>{t.estacion}</td>
+                <td>{nombres[t.estacion] ?? t.estacion}</td>
                 <td>{t.litros}</td>
               </tr>
             ))}

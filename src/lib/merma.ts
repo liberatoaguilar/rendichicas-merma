@@ -29,6 +29,22 @@ export function totalPorEstacion(
   return [...totales].map(([estacion, litros]) => ({ estacion, litros }));
 }
 
+export function normalizarCodigo(codigo: string): string {
+  return codigo.trim().toUpperCase();
+}
+
+export function leerNombres(): Record<string, string> {
+  const archivo = path.join(process.cwd(), "data", "nombres.csv");
+  const lineas = fs.readFileSync(archivo, "utf-8").split("\n");
+  const nombres: Record<string, string> = {};
+  for (const linea of lineas.slice(1)) {
+    if (linea.trim() === "") continue;
+    const campos = linea.split(",");
+    nombres[normalizarCodigo(campos[0])] = campos[1].trim();
+  }
+  return nombres;
+}
+
 export function leerRegistros(): Registro[] {
   const archivo = path.join(process.cwd(), "data", "estaciones.csv");
   const lineas = fs.readFileSync(archivo, "utf-8").split("\n");
@@ -38,7 +54,7 @@ export function leerRegistros(): Registro[] {
     const campos = linea.split(",");
     registros.push({
       fecha: campos[0],
-      estacion: campos[1],
+      estacion: normalizarCodigo(campos[1]),
       inventarioInicial: Number(campos[2]),
       entregas: Number(campos[3]),
       ventas: Number(campos[4]),

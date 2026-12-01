@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calcularMerma, totalPorEstacion } from "./merma";
+import { calcularMerma, normalizarCodigo, totalPorEstacion } from "./merma";
 
 describe("calcularMerma", () => {
   it("calcula litros y porcentaje de una estacion con merma baja", () => {
@@ -26,6 +26,12 @@ describe("calcularMerma", () => {
     });
     expect(r.litros).toBe(74);
     expect(r.pct).toBe(0.62);
+  });
+});
+
+describe("normalizarCodigo", () => {
+  it("quita espacios y pasa a mayusculas", () => {
+    expect(normalizarCodigo("est-05 ")).toBe("EST-05");
   });
 });
 
